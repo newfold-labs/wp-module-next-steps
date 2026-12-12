@@ -4,6 +4,7 @@ import {
     setTestNextStepsData,
     resetNextStepsData,
     setupNextStepsInteractionMocks,
+    waitForNextStepsTrackLayout,
 } from '../helpers';
 
 test.describe('Next Steps Widget', () => {
@@ -21,6 +22,7 @@ test.describe('Next Steps Widget', () => {
         // Wait for widget to be visible
         await page.locator('#nfd_next_steps_widget').waitFor({ state: 'visible', timeout: 25000 });
         await page.locator('#nfd_next_steps_widget #nfd-nextsteps').waitFor({ state: 'visible', timeout: 25000 });
+        await waitForNextStepsTrackLayout(page);
         // scroll to the widget
         await page.evaluate(() => {
             const widget = document.querySelector('#nfd_next_steps_widget');
