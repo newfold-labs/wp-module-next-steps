@@ -4,6 +4,7 @@
  * Wraps host plugin helpers (auth, wpCli, etc.) and adds resilient fixture seeding,
  * verification, and REST interaction mocks for CI.
  */
+import { expect } from '@playwright/test';
 import { createRequire } from 'module';
 import { join } from 'path';
 import { readFileSync } from 'fs';
@@ -100,7 +101,20 @@ async function setAndVerifyNextStepsData(plan, retries = 2) {
  * @returns {Promise<boolean>}
  */
 async function setTestNextStepsData() {
-  return setAndVerifyNextStepsData(testPlan, 2);
+  return setAndVerifyNextStepsData(testPlan, 3);
+}
+
+/**
+ * Wait until the track-based test plan is rendered (not store_setup cards).
+ * Non-`custom` fixtures are replaced when WooCommerce is active mid-suite.
+ *
+ * @param {import('@playwright/test').Page} page
+ */
+async function waitForNextStepsTrackLayout(page) {
+  const root = page.locator('#nfd-nextsteps[data-nfd-plan-id="testplan"]');
+  await expect(root).toBeVisible({ timeout: 25000 });
+  await expect(root).toContainText('This is a test plan', { timeout: 25000 });
+  await expect(root.locator('.nfd-track')).toHaveCount(2, { timeout: 25000 });
 }
 
 /**
@@ -188,4 +202,5 @@ export {
   setTestCardsNextStepsData,
   resetNextStepsData,
   setupNextStepsInteractionMocks,
+  waitForNextStepsTrackLayout,
 };

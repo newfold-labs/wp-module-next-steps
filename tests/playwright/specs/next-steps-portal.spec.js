@@ -4,6 +4,7 @@ import {
     setTestNextStepsData,
     resetNextStepsData,
     setupNextStepsInteractionMocks,
+    waitForNextStepsTrackLayout,
 } from '../helpers';
 
 const pluginId = process.env.PLUGIN_ID || 'bluehost';
@@ -23,6 +24,7 @@ test.describe('Next Steps Portal in Plugin App', () => {
         // Portal App Renders
         await page.locator('#next-steps-portal').waitFor({ state: 'visible', timeout: 25000 });
         await page.locator('.next-steps-fill #nfd-nextsteps').waitFor({ state: 'visible', timeout: 25000 });
+        await waitForNextStepsTrackLayout(page);
     });
 
     test.afterEach(async () => {
@@ -32,9 +34,10 @@ test.describe('Next Steps Portal in Plugin App', () => {
 
     test('portal renders and displays correctly', async ({ page }) => {
         // Check Basic Structure
-        await expect(page.locator('.nfd-track')).toHaveCount(2);
-        await expect(page.locator('.nfd-section')).toHaveCount(4);
-        await expect(page.locator('.nfd-nextsteps-task-container')).toHaveCount(9);
+        const planRoot = page.locator('#nfd-nextsteps[data-nfd-plan-id="testplan"]');
+        await expect(planRoot.locator('.nfd-track')).toHaveCount(2);
+        await expect(planRoot.locator('.nfd-section')).toHaveCount(4);
+        await expect(planRoot.locator('.nfd-nextsteps-task-container')).toHaveCount(9);
 
         // Check that the app has loaded with content
         await expect(page.locator('#nfd-nextsteps p').first()).toBeVisible();
