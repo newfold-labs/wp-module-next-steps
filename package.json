@@ -20,7 +20,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@wordpress/dom-ready": "^5.4.1",
     "@wordpress/env": "^12.4.1",
-    "@wordpress/scripts": "^37.3.0",
+    "@wordpress/scripts": "^38.0.1",
     "classnames": "^2.5.1",
     "mini-css-extract-plugin": "^2.10.2",
     "tailwindcss": "^4.3.4",
